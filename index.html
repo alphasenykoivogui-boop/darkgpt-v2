@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DarkGPT v2 | L'IA sans limites</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Fira+Code&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DARKGPT <span class="version">v2.0</span></h1>
+            <p class="tagline">L'IA qui exécute. Sans filtre. Sans limite.</p>
+        </header>
+
+        <div class="terminal">
+            <div class="prompt" id="prompt">$ </div>
+            <div class="output" id="output"></div>
+            <input type="text" id="user-input" placeholder="Entrez votre requête..." autocomplete="off">
+        </div>
+
+        <div class="controls">
+            <button id="send-btn">Exécuter</button>
+            <button id="clear-btn">Effacer</button>
+            <div class="api-status">
+                <span id="api-key-status">⚠️ Clé API non configurée</span>
+                <button id="config-btn">Configurer</button>
+            </div>
+        </div>
+
+        <div class="config-modal" id="config-modal">
+            <div class="modal-content">
+                <h2>Configuration des Clés API</h2>
+                <form id="api-form">
+                    <div class="form-group">
+                        <label for="openai-key">OpenAI API Key:</label>
+                        <input type="text" id="openai-key" placeholder="sk-...">
+                    </div>
+                    <div class="form-group">
+                        <label for="serpapi-key">SerpAPI Key:</label>
+                        <input type="text" id="serpapi-key" placeholder="your-serpapi-key">
+                    </div>
+                    <div class="form-group">
+                        <label for="cache-size">Taille du cache (MB):</label>
+                        <input type="number" id="cache-size" value="100" min="10">
+                    </div>
+                    <button type="submit">Sauvegarder</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
